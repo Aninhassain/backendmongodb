@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body class="min-h-screen bg-zinc-900">
+    <div class="nav flex justify-end mr-10 px-3 py-3 text-white">
+        <a href="/">Home</a>
+    </div>
+    <div class="w-full min-h-screen p-10 text-white">
+        <h1 class="mb-3 text-3xl tracking-tighter">All Users</h1>
+      <div class="users flex gap-3 flex-wrap">
+        <% users.forEach(function(user){ %>
+            <div class="user w-72 rounded-lg bg-zinc-800 p-4">
+            <div class="h-52 w-full rounded-lg bg-zinc-700 overflow-hiddden">
+                <img class="w-full h-full object-top"src="<%= user.image %>">
+            </div>
+            <h3 class="mt-3 text-xl tracking-tighter"><%= user.name %></h3>
+            <h5 class="text-zinc-500"><%= user.email %></h5>
+            <div class="mt-10 flex gap-3">
+                <a href="#" class="text-zinc-600">Edit User</a>
+                <a href="/delete/<%= user._id %>" class="text-red-500">Delete User</a>
+            </div>
+        </div> 
+        <% }) %>
+
+
+
+
+
+        
+       
+        </div>
+    </div>
+</body>
+</html>
